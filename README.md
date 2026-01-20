@@ -16,7 +16,7 @@ Aplikasi manajemen penyewaan kontrakan berbasis **PyQt6** dengan arsitektur **MV
 - **Kelola Penyewa**: Manajemen data penyewa dan unit yang ditempati
 - **Kelola Pembayaran**: Pencatatan dan monitoring pembayaran bulanan
 - **Kelola Laporan**: Penanganan laporan kerusakan (Pending → In Progress → Resolved)
-- **Export Data**: Cetak laporan ke format **Excel (.xlsx)** dan **PDF**
+
 
 ### 👤 Dashboard Penyewa
 - **Pilih Unit**: Lihat daftar unit yang disewa dengan gambar
@@ -63,14 +63,28 @@ Aplikasi manajemen penyewaan kontrakan berbasis **PyQt6** dengan arsitektur **MV
  ┃ ┣ 📜 payment_management_page.py # Halaman kelola pembayaran
  ┃ ┣ 📜 report_management_page.py  # Halaman kelola laporan
  ┃ ┗ 📜 dialogs.py                 # Dialog popup
- ┣ 📜 Main.py          # Entry point aplikasi
- ┣ 📜 Main.spec        # Konfigurasi PyInstaller
- ┗ 🗄️ kontrakan.db     # Database SQLite
+  ┣ 📜 Main.py          # Entry point aplikasi
+  ┣ 📜 Main.spec        # Konfigurasi PyInstaller
+  ┣ 📜 setup.iss        # Script Inno Setup untuk Installer
+  ┗ 🗄️ kontrakan.db     # Database SQLite
 ```
 
 ---
 
+## 🔑 Akses Login
 
+### 👨‍💼 Admin
+Untuk masuk sebagai administrator:
+1. Pilih tab **Admin** pada halaman login.
+2. Masukkan PIN: `123456`
+3. Klik tombol **Login Admin**.
+
+### 👤 Penyewa (User)
+Untuk penyewa baru:
+1. Klik tab **Daftar** di halaman login.
+2. Isi Nama Lengkap, Username, dan Password.
+3. Setelah berhasil daftar, kembali ke tab **Login User**.
+4. Masukkan Username dan Password yang telah didaftarkan.
 
 ---
 
@@ -87,6 +101,13 @@ python Main.py
 
 ### Build Executable (.exe)
 ```bash
-pyinstaller Main.spec --clean
+# Menggunakan PyInstaller
+pyinstaller PenyewaanKontrakaan.spec --clean
 ```
-File .exe akan tersedia di folder `dist/Penyewaan Kontrakaan/`
+
+### Membuat Installer (Setup.exe)
+Untuk membuat file installer yang bisa dibagikan:
+1. Instal [Inno Setup](https://jrsoftware.org/isdl.php).
+2. Buka file `setup.iss` di Inno Setup.
+3. Klik **Build > Compile**.
+4. File setup akan tersimpan di folder `installer/PenyewaanKontrakaan_Setup.exe`.
