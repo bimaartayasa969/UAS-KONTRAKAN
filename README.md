@@ -95,32 +95,3 @@ python Main.py
 pyinstaller Main.spec --clean
 ```
 File .exe akan tersedia di folder `dist/Penyewaan Kontrakaan/`
-
----
-
-## 📱 Alur Aplikasi
-
-```
-┌─────────────┐
-│   LOGIN     │
-└──────┬──────┘
-       │
-   ┌───┴───┐
-   ▼       ▼
-┌──────┐ ┌──────┐
-│ADMIN │ │ USER │
-└──┬───┘ └──┬───┘
-   │        │
-   ▼        ▼
-┌──────────────────┐  ┌─────────────────┐
-│ • Kelola Unit    │  │ • Pilih Unit    │
-│ • Kelola Penyewa │  │ • Detail Unit   │
-│ • Kelola Bayar   │  │ • Riwayat Bayar │
-│ • Kelola Laporan │  │ • Lapor Rusak   │
-│ • Export Data    │  │ • Status Lapor  │
-└──────────────────┘  └─────────────────┘
-```
-
----
-
-*Developed with ❤️ using PyQt6*
