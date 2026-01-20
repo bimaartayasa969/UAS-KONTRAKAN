@@ -8,6 +8,15 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtGui import QPixmap
 import os
+import sys
+
+def get_resource_path(relative_path):
+    """Mendapatkan path absolut ke resource, berfungsi untuk dev dan PyInstaller"""
+    try:
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
 
 
 class UserDashboardView(QWidget):
@@ -97,7 +106,7 @@ class UserDashboardView(QWidget):
         img_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         img_label.setStyleSheet("background-color: #1a1a2e; border-radius: 8px;")
         
-        img_path = os.path.join(os.path.dirname(__file__), "..", "assets", "house.png")
+        img_path = get_resource_path(os.path.join("assets", "house.png"))
         if os.path.exists(img_path):
             pixmap = QPixmap(img_path)
             img_label.setPixmap(pixmap.scaled(200, 130, Qt.AspectRatioMode.KeepAspectRatio))

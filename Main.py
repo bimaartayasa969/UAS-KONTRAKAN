@@ -22,6 +22,17 @@ from controllers.admin_controller import AdminController
 from controllers.user_controller import UserController
 
 
+def get_resource_path(relative_path):
+    """Mendapatkan path absolut ke resource, berfungsi untuk dev dan PyInstaller"""
+    try:
+        # PyInstaller membuat folder sementara dan menyimpan path di _MEIPASS
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+
+    return os.path.join(base_path, relative_path)
+
+
 class SmartRentApp(QMainWindow):
     """Kelas utama aplikasi"""
     
@@ -30,7 +41,7 @@ class SmartRentApp(QMainWindow):
         self.setWindowTitle("Penyewaan Kontrakaan")
         
         # Set icon aplikasi
-        icon_path = os.path.join(os.path.dirname(__file__), "assets", "LogoKontrakaan.png")
+        icon_path = get_resource_path(os.path.join("assets", "LogoKontrakaan.png"))
         if os.path.exists(icon_path):
             self.setWindowIcon(QIcon(icon_path))
         
@@ -44,7 +55,7 @@ class SmartRentApp(QMainWindow):
         self.init_login()
 
     def load_stylesheet(self):
-        qss_path = os.path.join(os.path.dirname(__file__), "assets", "stylesheet.qss")
+        qss_path = get_resource_path(os.path.join("assets", "stylesheet.qss"))
         if os.path.exists(qss_path):
             with open(qss_path, "r") as f:
                 self.setStyleSheet(f.read())

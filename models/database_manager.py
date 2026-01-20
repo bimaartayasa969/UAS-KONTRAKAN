@@ -2,14 +2,35 @@
 
 import sqlite3
 import os
+import sys
 
 
 class DatabaseManager:
     """Kelas untuk operasi database SQLite"""
     
     def __init__(self, db_name="kontrakan.db"):
-        self.db_name = db_name
+        self.db_name = self.get_db_path(db_name)
         self.init_db()
+
+    def get_db_path(self, db_name):
+        """Mendapatkan path database yang dapat ditulis"""
+        app_name = "SmartRentManager"
+        
+        if getattr(sys, 'frozen', False):
+            # Jika dijalankan sebagai executable (PyInstaller)
+            # Simpan di Local AppData pengguna
+            base_dir = os.environ.get('LOCALAPPDATA', os.path.expanduser("~"))
+            db_dir = os.path.join(base_dir, app_name)
+        else:
+            # Jika dijalankan sebagai script python biasa
+            # Simpan di direktori proyek
+            base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            db_dir = base_dir
+
+        if not os.path.exists(db_dir):
+            os.makedirs(db_dir)
+            
+        return os.path.join(db_dir, db_name)
 
     def get_connection(self):
         return sqlite3.connect(self.db_name)
