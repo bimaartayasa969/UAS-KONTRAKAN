@@ -70,12 +70,7 @@ Aplikasi manajemen penyewaan kontrakan berbasis **PyQt6** dengan arsitektur **MV
 
 ---
 
-## 🔑 Akun Demo
 
-| Role | Username | Password |
-|------|----------|----------|
-| Admin | `admin` | `admin123` |
-| Penyewa | `user1` - `user10` | `user1123` - `user10123` |
 
 ---
 
